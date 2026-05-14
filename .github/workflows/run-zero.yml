@@ -1,0 +1,17 @@
+name: Zero Overdrive Test
+
+on: [push] # รันทุกครั้งที่พี่กด Commit/Push โค้ด
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: Execute Zero Script
+        run: |
+          export FORCE_COLOR=1
+          node zerotest.js
